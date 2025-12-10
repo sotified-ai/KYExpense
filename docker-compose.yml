@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  database:
+    image: mongo:6.0
+    container_name: kyexpense_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+
+  backend:
+    build:
+      context: ./backend
+      target: development
+    container_name: kyexpense_backend
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGODB_URI=mongodb://database:27017/kyexpense
+      - PORT=3000
+      - STORAGE_MODE=local
+    depends_on:
+      - database
+    volumes:
+      - ./backend:/usr/src/app
+      - /usr/src/app/node_modules
+      - ./storage:/usr/src/app/storage
+    command: npm run start:dev
+
+volumes:
+  mongo_data:

@@ -1,0 +1,55 @@
+# General
+.DS_Store
+.vscode/
+.idea/
+*.log
+*.swp
+
+# Environment Variables
+.env
+.env.production
+.env.development
+# Keep example file
+!.env.example
+
+# Node.js / Backend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dist/
+coverage/
+test/
+
+# NestJS specific
+backend/dist/
+backend/node_modules/
+backend/coverage/
+
+# Flutter / Mobile
+.dart_tool/
+.packages
+.pub/
+build/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/.generated/
+android/key.properties
+*.jks
+*.keystore
+mobile/build/
+mobile/.dart_tool/
+mobile/.pub/
+mobile/.packages
+
+# Local Storage (Runtime)
+storage/
+# Allow keeping the folder structure but not files
+!storage/.gitkeep
+
+# Demo samples (Optional: Ignore if these are user uploads, keep if they are test fixtures)
+# Keeping demo_samples for the repo as requested for the deliverable
+# demo_samples/ 
+
+# Docker
+docker-compose.override.yml
